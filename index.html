@@ -10,10 +10,12 @@
   <link rel="stylesheet" href="style.css">
   <script src="team.js" defer></script>
   <script src="calendar.js" defer></script>
+  <script src="effects.js" defer></script>
 </head>
 <body>
+  <canvas class="winter-snow" id="winter-snow" aria-hidden="true"></canvas>
   <header class="masthead wrap">
-    <a class="brand" href="#top">Каникулы со вспышкой</a>
+    <a class="brand" href="#top"><span class="brand-star" aria-hidden="true">✦</span> Каникулы со вспышкой</a>
     <a class="nav-link" href="#calendar">Календарь</a>
   </header>
   <main id="top">
@@ -22,13 +24,13 @@
         <p class="overline">31 декабря — 11 января</p>
         <h1 id="hero-title">Каникулы<br>со вспышкой<span>.</span></h1>
         <p class="intro">Любимые мемы команды, пожелания и идеи на каждый день каникул.</p>
-        <a class="primary" href="#calendar">К календарю</a>
+        <a class="primary hero-cta" href="#calendar">К календарю <span aria-hidden="true">↓</span></a>
       </div>
       <img class="hero-image" src="img/flash/toast.webp" alt="Бокал шампанского в руке в чёрной перчатке на фоне ночного снега" fetchpriority="high">
     </section>
     <section class="calendar wrap" id="calendar" tabindex="-1" aria-labelledby="calendar-title">
       <div class="calendar-header">
-        <div><h2 id="calendar-title">Открывай по одному.</h2><p id="progress" aria-live="polite">Открыто 0 из 12</p></div>
+        <div><h2 id="calendar-title">Открывай по одному.</h2><p id="progress" aria-live="polite">Открыто 0 из 12</p><div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div></div>
         <button class="secondary" id="preview" type="button" aria-pressed="false">Включить предпросмотр</button>
       </div>
       <div class="grid" id="days"></div>
@@ -45,6 +47,8 @@
       <img class="surprise-art" id="surprise-art" alt="">
       <video id="surprise-video" playsinline preload="none" hidden></video>
       <div class="dialog-shade" aria-hidden="true"></div>
+      <canvas class="dialog-snow" id="dialog-snow" aria-hidden="true"></canvas>
+      <div class="photo-exposure" aria-hidden="true"></div>
       <div class="dialog-copy">
         <div class="dialog-story">
         <p class="overline" id="surprise-date"></p>

@@ -169,6 +169,7 @@ function updateCalendar() {
     card.setAttribute('aria-label', `${entry.day} ${entry.month}. ${entry.title}. ${label}.`);
   }
   progress.textContent = preview ? 'Предпросмотр · открыты все карточки' : `Открыто ${opened.size} из ${entries.length}`;
+  document.getElementById('progress-fill').style.setProperty('--completion', (preview ? 100 : opened.size / entries.length * 100) + '%');
   toggle.textContent = preview ? 'Выйти из предпросмотра' : 'Включить предпросмотр';
   toggle.setAttribute('aria-pressed', String(preview));
 }
@@ -216,6 +217,7 @@ function openEntry(entry) {
     }
     updateCalendar();
   }
+  dialog.dataset.available = String(available);
   dialog.showModal();
   dialogCopy.scrollTop = 0;
   if (hasVideo) {
