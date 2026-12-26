@@ -1,15 +1,14 @@
 // Anonymous contributions: keep each recommendation together with its original meme.
 const team = {
   pick01: {
-    link: 'https://vkvideo.ru/video-231922509_456239102', platform: 'VK Видео',
+    link: 'https://vkvideo.ru/video-231922509_456239102', platform: 'VK Видео', embed: 'https://vkvideo.ru/video_ext.php?oid=-231922509&id=456239102&hd=2', embedKind: 'video',
     recommendation: 'Сегодня выйдите на улицу, покрутитесь вокруг себя 4 раза, ОБЯЗАТЕЛЬНО ПРОТИВ ЧАСОВОЙ СТРЕЛКИ (это важно), затем нужно дважды вслух сказать: «У меня джип в Москве, но я сделаю тебя здесь». А потом осмотреться по сторонам и найти желтый снег. Если такого не будет, то не повезло — попытайте удачу в следующем году. Но если все же нашли, это большая удача! Это лимонный снег, достаточно редкий!\nНужно шепотом проговорить прямо в снег: «Снег мой желтенький скажи, да всю правду доложи, нейросети нас заменят? Или просто полежи». И если снег тут же не растаял от вашего кринжа — это успех! Нейросети не заменят вас в следующем году, можете работать спокойно дальше.',
   },
   pick02: {
-    link: 'https://youtu.be/U9FLBUllkFA', platform: 'YouTube',
+    link: 'https://youtu.be/U9FLBUllkFA', platform: 'YouTube', embed: 'https://www.youtube-nocookie.com/embed/U9FLBUllkFA?playsinline=1&rel=0', embedKind: 'video',
     recommendation: 'Днём посмотреть «Гринча» 2000 года, поедая мандарины в зелёных пушистых носках и злобно хихикая (как сам Гринч). Вечером пойти на каток (обязательно в Парк Горького, если ты в Москве), с собой можно прихватить вкусный чай. После катка холодным и голодным отправиться в кафешку с новогодним вайбом.',
   },
   pick03: {
-    link: 'https://tiktok.com/@yuriy_bichkov', platform: 'TikTok',
     recommendation: 'Научиться свистеть по гайду из ТикТока.',
   },
   pick04: {
@@ -17,7 +16,7 @@ const team = {
     recommendation: 'Сварить глинтвейн и пойти кататься на коньках.',
   },
   pick05: {
-    link: 'https://youtu.be/YWiCx7F3S-E', platform: 'YouTube',
+    link: 'https://youtu.be/YWiCx7F3S-E', platform: 'YouTube', embed: 'https://www.youtube-nocookie.com/embed/YWiCx7F3S-E?playsinline=1&rel=0', embedKind: 'video',
     recommendation: 'Посмотрите классный, вдохновляющий фильм с Киану Ривзом Good Fortune и/или сделайте доброе дело, например, задонатьте в приют для животных.',
     resources: [{label:'Фильм Good Fortune',url:'https://www.kinopoisk.ru/film/5515508/'},{label:'Как помочь приюту',url:'https://krasnodog.ru/kak-nam-pomoch.html'}],
   },
@@ -30,11 +29,11 @@ const team = {
     recommendation: 'Поставьте реальность на паузу и отправьтесь в Средиземье. Устройте себе идеальный марафон по вселенной «Хоббита» и «Властелина колец» — с пледом, вкусной едой, как любят в Шире, и лучшими приключениями в истории кино.',
   },
   pick08: {
-    link: 'https://www.youtube.com/shorts/Hup3koajm_w', platform: 'YouTube Shorts',
+    link: 'https://www.youtube.com/shorts/Hup3koajm_w', platform: 'YouTube Shorts', embed: 'https://www.youtube-nocookie.com/embed/Hup3koajm_w?playsinline=1&rel=0', embedKind: 'short',
     recommendation: 'Я бы предложил оторваться от компьютера и сходить на улицу в снежную погоду, слепить очень крутого снеговичка и, конечно же, поделиться фотокарточкой с командой :D',
   },
   pick09: {
-    link: 'https://ru.pinterest.com/pin/634092822575108557/', platform: 'Pinterest',
+    link: 'https://ru.pinterest.com/pin/634092822575108557/', platform: 'Pinterest', embed: 'https://assets.pinterest.com/ext/embed.html?id=634092822575108557', embedKind: 'pin',
     recommendation: 'Обними важного для себя человека и скажи ему что-нибудь приятное.',
   },
   pick10: {

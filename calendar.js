@@ -91,7 +91,11 @@ function renderNextTeam(day) {
   const contribution = team[options[index]];
   document.querySelector('#team-recommendation').textContent = contribution.recommendation;
   teamMeme.replaceChildren();
+  const hasMeme = Boolean(contribution.images?.length || contribution.quote || contribution.link);
+  teamMeme.hidden = !hasMeme;
+  document.getElementById('team-meme-label').hidden = !hasMeme;
   teamMeme.classList.toggle('is-pair', (contribution.images || []).length > 1);
+  teamMeme.classList.toggle('has-embed', Boolean(contribution.embed));
   if (contribution.images?.length) {
     for (const [number, file] of contribution.images.entries()) {
       const img = document.createElement('img');
@@ -99,11 +103,26 @@ function renderNextTeam(day) {
       img.alt = 'Мем дня' + (contribution.images.length > 1 ? ', вариант ' + (number + 1) : '');
       teamMeme.append(img);
     }
+  } else if (contribution.embed) {
+    const player = document.createElement('iframe');
+    player.className = 'team-player team-player-' + contribution.embedKind;
+    player.title = 'Мем дня · ' + contribution.platform;
+    player.src = contribution.embed;
+    player.loading = 'eager';
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.setAttribute('allow', 'encrypted-media; fullscreen; picture-in-picture');
+    player.setAttribute('allowfullscreen', '');
+    player.addEventListener('focus', () => {
+      if (!video.hidden && !video.paused) video.pause();
+    });
+    const fallback = teamLink('Открыть в ' + contribution.platform, contribution.link);
+    fallback.className = 'team-link team-player-fallback';
+    teamMeme.append(player, fallback);
   } else if (contribution.quote) {
     const quote = document.createElement('blockquote');
     quote.textContent = contribution.quote;
     teamMeme.append(quote);
-  } else {
+  } else if (contribution.link) {
     teamMeme.append(teamLink('Открыть мем · ' + contribution.platform, contribution.link));
   }
   teamLinks.replaceChildren();
@@ -255,6 +274,8 @@ toggle.addEventListener('click', () => {
 dialog.addEventListener('close', () => {
   resetVideo();
   activeTeamDay = null;
+  // Removing the iframe stops external playback when the day is closed.
+  teamMeme.replaceChildren();
 });
 updateCalendar();
 window.addEventListener('focus', updateCalendar);
