@@ -148,3 +148,34 @@ dialog::backdrop { background: #090d13; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* The team contribution is its own glass panel, leaving the original day artwork visible. */
+.dialog-copy.has-team { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 465px); gap: clamp(24px, 7vw, 110px); align-items: end; padding-top: 16px; }
+.dialog-story { min-width: 0; }
+.dialog-copy.has-team h2 { font-size: clamp(2.4rem, 5.3vw, 5.6rem); }
+.team-card { min-width: 0; padding: 21px; border: 1px solid #ffffff3b; border-radius: 20px; background: #10141de8; box-shadow: 0 16px 70px #0005; backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px); }
+.team-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 15px; }
+.team-kicker { color: #ffab9b; font-size: .73rem; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; }
+.team-heading h3 { margin: 4px 0 0; font-size: clamp(1.7rem, 3vw, 2.45rem); letter-spacing: -.055em; line-height: 1; }
+.team-next { padding: 8px 11px; border: 1px solid #ffffff43; border-radius: 50px; background: #ffffff0e; white-space: nowrap; font-size: .8rem; }
+.team-next:hover { border-color: var(--red); }
+.team-label { margin-bottom: 7px; color: #bcbac2; font-size: .76rem; font-weight: 700; }
+.team-meme { display: flex; align-items: center; justify-content: center; gap: 8px; overflow: hidden; min-height: 56px; padding: 8px; background: #0004; border-radius: 12px; }
+.team-meme img { display: block; min-width: 0; max-width: 100%; max-height: min(29vh, 235px); object-fit: contain; border-radius: 7px; }
+.team-meme.is-pair img { max-width: calc(59% - 4px); flex-shrink: 1; }
+.team-meme.is-pair img:nth-child(2) { max-width: calc(41% - 4px); }
+.team-meme blockquote { margin: 0; font-weight: 750; line-height: 1.4; white-space: pre-line; font-size: 1.12rem; }
+.team-link { display: inline-flex; gap: 10px; align-items: center; justify-content: space-between; width: 100%; padding: 9px 10px; border: 1px solid #ffffff35; border-radius: 9px; color: var(--paper); font-size: .9rem; font-weight: 700; }
+.team-link:hover { border-color: var(--red); color: #ffad9e; }
+.team-recommendation-label { margin-top: 15px; }
+#team-recommendation { white-space: pre-line; font-size: .96rem; line-height: 1.42; overflow-wrap: anywhere; }
+.team-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.team-links .team-link { width: auto; font-size: .78rem; }
+@media (max-width: 760px) {
+  .dialog-copy.has-team { grid-template-columns: 1fr; gap: 16px; max-height: calc(100% - 76px); padding-top: 10px; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+  .dialog-copy.has-team h2 { font-size: clamp(2.3rem, 9.5vw, 4rem); }
+  .team-card { padding: 16px; border-radius: 16px; }
+  .team-heading { margin-bottom: 12px; }
+  .team-meme img { max-height: min(27vh, 200px); }
+  #team-recommendation { font-size: .94rem; }
+}

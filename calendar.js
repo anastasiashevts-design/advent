@@ -48,6 +48,74 @@ const video = document.querySelector('#surprise-video');
 const play = document.querySelector('#play-video');
 let opened = new Set();
 let preview = false;
+const teamCard = document.querySelector('#team-card');
+const teamMeme = document.querySelector('#team-meme');
+const teamNext = document.querySelector('#team-next');
+const teamLinks = document.querySelector('#team-links');
+const dialogCopy = document.querySelector('.dialog-copy');
+const teamRotationKey = 'winter-advent-2027-team-rotation-v1';
+let teamRotation = {};
+let previewRotation = {};
+let activeTeamDay = null;
+try {
+  const saved = JSON.parse(localStorage.getItem(teamRotationKey) || '{}');
+  if (saved && typeof saved === 'object' && !Array.isArray(saved)) teamRotation = saved;
+} catch {}
+
+function teamLink(label, url) {
+  const link = document.createElement('a');
+  link.className = 'team-link';
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = label;
+  const arrow = document.createElement('span');
+  arrow.setAttribute('aria-hidden', 'true');
+  arrow.textContent = '↗';
+  link.append(arrow);
+  return link;
+}
+
+function renderNextTeam(day) {
+  const options = teamSchedule[day] || [];
+  if (!options.length) return;
+  const rotation = preview ? previewRotation : teamRotation;
+  const prior = rotation[day];
+  const index = Number.isInteger(prior) && prior >= 0 && prior < options.length
+    ? (prior + 1) % options.length
+    : Math.floor(Math.random() * options.length);
+  rotation[day] = index;
+  if (!preview) {
+    try { localStorage.setItem(teamRotationKey, JSON.stringify(teamRotation)); } catch {}
+  }
+  const contribution = team[options[index]];
+  document.querySelector('#team-recommendation').textContent = contribution.recommendation;
+  teamMeme.replaceChildren();
+  teamMeme.classList.toggle('is-pair', (contribution.images || []).length > 1);
+  if (contribution.images?.length) {
+    for (const [number, file] of contribution.images.entries()) {
+      const img = document.createElement('img');
+      img.src = 'img/team/' + file;
+      img.alt = 'Мем дня' + (contribution.images.length > 1 ? ', вариант ' + (number + 1) : '');
+      teamMeme.append(img);
+    }
+  } else if (contribution.quote) {
+    const quote = document.createElement('blockquote');
+    quote.textContent = contribution.quote;
+    teamMeme.append(quote);
+  } else {
+    teamMeme.append(teamLink('Открыть мем · ' + contribution.platform, contribution.link));
+  }
+  teamLinks.replaceChildren();
+  for (const resource of contribution.resources || []) teamLinks.append(teamLink(resource.label, resource.url));
+  teamLinks.hidden = !teamLinks.children.length;
+  teamNext.hidden = options.length < 2;
+}
+
+teamNext.addEventListener('click', () => {
+  if (activeTeamDay !== null) renderNextTeam(activeTeamDay);
+});
+
 
 try {
   const saved = JSON.parse(localStorage.getItem(key) ?? '[]');
@@ -128,8 +196,15 @@ function openEntry(entry) {
   })) {
     document.getElementById(id).textContent = value;
   }
-  meme.textContent = available ? entry.meme : '';
-  meme.hidden = !available;
+  const hasTeam = available && Boolean(teamSchedule[entry.id]?.length);
+  activeTeamDay = hasTeam ? entry.id : null;
+  teamCard.hidden = !hasTeam;
+  dialogCopy.classList.toggle('has-team', hasTeam);
+  if (hasTeam) renderNextTeam(entry.id);
+  meme.textContent = available && !hasTeam ? entry.meme : '';
+  meme.hidden = !available || hasTeam;
+  document.getElementById('surprise-type').hidden = hasTeam;
+  document.getElementById('surprise-text').hidden = hasTeam;
   const hasVideo = available && Boolean(entry.videoFile);
   play.hidden = !hasVideo;
   if (available && !preview) {
@@ -142,6 +217,7 @@ function openEntry(entry) {
     updateCalendar();
   }
   dialog.showModal();
+  dialogCopy.scrollTop = 0;
   if (hasVideo) {
     video.style.objectPosition = entry.position;
     video.hidden = false;
@@ -174,7 +250,10 @@ toggle.addEventListener('click', () => {
   preview = !preview;
   updateCalendar();
 });
-dialog.addEventListener('close', resetVideo);
+dialog.addEventListener('close', () => {
+  resetVideo();
+  activeTeamDay = null;
+});
 updateCalendar();
 window.addEventListener('focus', updateCalendar);
 setInterval(updateCalendar, 30_000);

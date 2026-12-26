@@ -8,6 +8,7 @@
   <title>Каникулы со вспышкой</title>
   <link rel="icon" href="img/flash/wreath.webp">
   <link rel="stylesheet" href="style.css">
+  <script src="team.js" defer></script>
   <script src="calendar.js" defer></script>
 </head>
 <body>
@@ -20,7 +21,7 @@
       <div class="hero-copy">
         <p class="overline">31 декабря — 11 января</p>
         <h1 id="hero-title">Каникулы<br>со вспышкой<span>.</span></h1>
-        <p class="intro">Новогодний адвент с пожеланиями, идеями на день и мемами.</p>
+        <p class="intro">Любимые мемы команды, пожелания и идеи на каждый день каникул.</p>
         <a class="primary" href="#calendar">К календарю</a>
       </div>
       <img class="hero-image" src="img/flash/toast.webp" alt="Бокал шампанского в руке в чёрной перчатке на фоне ночного снега" fetchpriority="high">
@@ -45,6 +46,7 @@
       <video id="surprise-video" playsinline preload="none" hidden></video>
       <div class="dialog-shade" aria-hidden="true"></div>
       <div class="dialog-copy">
+        <div class="dialog-story">
         <p class="overline" id="surprise-date"></p>
         <h2 id="surprise-title"></h2>
         <p id="surprise-meme"></p>
@@ -54,6 +56,20 @@
           <button class="primary" id="play-video" type="button" hidden>Воспроизвести</button>
           <form method="dialog"><button class="secondary">К календарю</button></form>
         </div>
+        </div>
+        <section class="team-card" id="team-card" aria-label="Сюрприз от команды" hidden>
+          <div class="team-heading">
+            <div>
+              <h3>Сюрприз дня</h3>
+            </div>
+            <button type="button" class="team-next" id="team-next" hidden>Ещё сюрприз <span aria-hidden="true">↗</span></button>
+          </div>
+          <p class="team-label">Мем дня</p>
+          <div id="team-meme" class="team-meme"></div>
+          <p class="team-label team-recommendation-label">Рекомендация</p>
+          <p id="team-recommendation"></p>
+          <div id="team-links" class="team-links" hidden></div>
+        </section>
       </div>
     </div>
   </dialog>
