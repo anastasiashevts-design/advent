@@ -169,6 +169,8 @@ introVideo.addEventListener('error',()=>{if(introActive){finishIntro();toast('В
 const teamDetails=$('#team-details'), teamContent=$('#team-content'), teamNext=$('#team-next');
 let activeTeam=-1, teamIndex=0;
 const teamKey=key+'-team';
+// Extra memes are additive: the original contribution and recommendation stay together.
+const bonusMemes={0:[{src:'assets/meme-finish.webp',alt:'Коллеги, финишная прямая — давайте поднапряжёмся'}]};
 let rotations={};
 try{const v=JSON.parse(localStorage.getItem(teamKey)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))rotations=v;}catch{}
 function clearTeam(){
@@ -191,6 +193,7 @@ function renderTeam(){
   const contribution=team[teamSchedule[activeTeam][teamIndex]];
   if(!contribution)return;
   rotations[activeTeam]=teamIndex;if(!qa)try{localStorage.setItem(teamKey,JSON.stringify(rotations));}catch{}
+  for(const bonus of bonusMemes[activeTeam]||[]){const img=document.createElement('img');img.src=bonus.src;img.alt=bonus.alt;img.loading='lazy';teamContent.append(img);}
   if(contribution.images?.length){
     for(const file of contribution.images){const img=document.createElement('img');img.src='../img/team/'+file;img.alt='Мем команды';img.loading='lazy';teamContent.append(img);}
   }else if(contribution.embed){
