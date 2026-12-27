@@ -1,14 +1,15 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Каникулы со вспышкой</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="punk.css"></head>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Каникулы со вспышкой</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="punk.css"><link rel="stylesheet" href="entry.css"></head>
 <body>
 <section id="entry" hidden aria-labelledby="entry-title">
   <div class="entry-panel">
     <p class="dates">31 декабря — 11 января</p>
     <h1 id="entry-title">В каком стиле встречаем Новый год?</h1>
     <div class="entry-themes">
-      <button type="button" class="entry-choice pap-choice" data-entry-theme="pap"><img src="assets/tree.jpg" alt=""><span>Папарацци</span></button>
-      <button type="button" class="entry-choice punk-choice" data-entry-theme="punk"><img src="assets/tree-punk.jpg" alt=""><span>Панк</span></button>
+      <button type="button" class="entry-choice pap-choice" data-entry-theme="pap"><span class="choice-mark" aria-hidden="true">✧</span><span class="choice-name">Папарацци</span><span class="choice-arrow" aria-hidden="true">↗</span></button>
+      <button type="button" class="entry-choice punk-choice" data-entry-theme="punk"><span class="choice-mark" aria-hidden="true">✷</span><span class="choice-name">Панк</span><span class="choice-arrow" aria-hidden="true">↗</span></button>
     </div>
+    <button id="preview-toggle" type="button" aria-label="Предпросмотр календаря" title="Предпросмотр календаря">✦</button>
   </div>
 </section>
 <canvas id="snow" aria-hidden="true"></canvas>
