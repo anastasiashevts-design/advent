@@ -1,0 +1,66 @@
+/* Y2K: хром, голография, пузыри, глянцевые таблетки */
+body.y2k{--ink2:#2a1466;--violet:#7b5cff;--pink:#ff5fc8;--cyan:#19c8ff;
+  --holo:linear-gradient(115deg,#ffd1f3,#c9d7ff 28%,#c8fff4 48%,#fff6c9 66%,#e3c8ff 84%,#ffd1f3);
+  --chrome:linear-gradient(180deg,#fff 0,#cfd6ff 35%,#7d78c9 52%,#f3e9ff 68%,#b9a6ff 100%);
+  color:var(--ink2);font-family:'Nunito','Varela Round','Arial Rounded MT Bold',system-ui,sans-serif;
+  background:radial-gradient(circle at 12% 18%,#fff 0,#ffffff00 16%),radial-gradient(circle at 88% 30%,#ff9fe0 0,#ff9fe000 34%),radial-gradient(circle at 8% 78%,#86e6ff 0,#86e6ff00 38%),linear-gradient(160deg,#e9d9ff,#ffd6f1 45%,#cfeeff) fixed}
+.y2k .logo{font-weight:900;font-size:15px;line-height:1.2;font-family:inherit;margin-right:auto;padding:7px 14px;border-radius:30px;background:var(--holo);border:2px solid #fff;box-shadow:0 4px 14px #7b5cff55}
+.y2k header nav,.y2k .themes{background:#ffffff8c;border:2px solid #fff;box-shadow:0 4px 14px #7b5cff40}
+.y2k nav button{font-weight:800}
+.y2k nav button.on{background:linear-gradient(180deg,#b9a6ff,#7b5cff 55%,#9a7dff);color:#fff;box-shadow:inset 0 2px 3px #fff9}
+.y2k #snd{border:2px solid #fff;background:var(--holo)}
+.y2k .dates{display:inline-block;background:#fff;color:var(--violet);font-weight:900;padding:4px 14px;border-radius:30px;letter-spacing:.12em}
+.y2k h1{font-weight:900;font-size:34px;line-height:1.12;font-family:inherit;letter-spacing:-.02em;color:var(--ink2);text-shadow:0 2px 0 #fff,0 4px 0 #b9a6ff}
+.y2k h1 em{font-style:normal;background:linear-gradient(90deg,#d6249f,#6a3df0,#0587c4);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 0 #fff)}
+.y2k .sub{opacity:1;background:#ffffffa6;border:2px solid #fff;border-radius:24px;padding:12px 16px;box-shadow:0 8px 24px #7b5cff2e}
+.y2k .garland svg path{stroke:#9d8bd8}
+.y2k #bulbs i{width:14px;height:14px;border:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#b7b3d6 60%,#8884b0)}
+.y2k #bulbs i.lit{background:radial-gradient(circle at 35% 30%,#fff,#ff7fd4 55%,#8b4dff);box-shadow:0 0 12px 4px #ff7fd4aa}
+.y2k .count{opacity:1}
+.y2k .cta{color:#fff;font-weight:900;font-size:16px;border:2px solid #fff;background:linear-gradient(180deg,#ffa9e4,#e73bb0 52%,#8b4dff);box-shadow:inset 0 3px 6px #fff9,0 10px 26px #c13bd066;text-shadow:0 1px 2px #4a106e}
+.y2k .demo{opacity:1;border:2px solid #fff;background:#ffffff73}
+.y2k .demo input{accent-color:var(--violet)}
+
+.y2k .photo{background:none;box-shadow:0 0 0 7px #fff,0 0 0 11px #b9a6ff,0 26px 60px #6a3df066;border-radius:220px 220px 40px 40px;isolation:isolate}
+.y2k .photo::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:url(assets/tree.jpg) center/cover;filter:hue-rotate(235deg) saturate(1.5) brightness(1.45)}
+.y2k .photo::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,#ff7fd455,#0000 40%,#0000 60%,#4fdcff55)}
+.y2k .tag{clip-path:none;border-radius:50%;width:9cqw;height:9cqw;min-width:24px;min-height:24px;padding:0;display:grid;place-items:center;font-family:inherit;font-weight:900;color:var(--ink2);background:var(--chrome);border:2px solid #fff;z-index:1}
+.y2k .toy.locked .tag{background:#d9d5eccc;color:#5d5490}
+.y2k .toy.now .tag{background:linear-gradient(180deg,#ffa9e4,#c92fc0);color:#fff}
+.y2k .toy.open .tag{background:var(--holo)}
+.y2k .toy.open .tag::after{content:""}
+.y2k .toy.ready::before,.y2k .toy.now::before{background:radial-gradient(#fff 0,#ff8fdcaa 40%,#0000 70%)}
+.y2k .star{fill:#ff7fd4;stroke:#fff;stroke-width:5;filter:drop-shadow(0 0 8px #ff7fd4)}
+
+.y2k .card{border-radius:36px;border:3px solid #fff;outline:4px solid #b9a6ff;background:var(--holo);box-shadow:0 26px 60px #6a3df055}
+.y2k .cardtitle{font-size:9cqw;font-family:system-ui,sans-serif;font-weight:900;background:linear-gradient(90deg,#d6249f,#6a3df0,#0587c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.y2k .door,.y2k .behind,.y2k .flap{border-radius:20px}
+.y2k .door{box-shadow:0 4px 12px #6a3df044;background:#fff}
+.y2k .door .flap{font:900 9cqw system-ui,sans-serif;color:var(--ink2);background:linear-gradient(170deg,#ffffffe6 0,#ffffff00 42%),linear-gradient(135deg,#b9a6ff,#e3dcff 50%,#9d86ff);box-shadow:inset 0 0 0 2px #fff}
+.y2k .door:nth-child(3n) .flap{background:linear-gradient(170deg,#ffffffe6 0,#ffffff00 42%),linear-gradient(135deg,#ff8fd8,#ffd3f0 50%,#ff6fcb)}
+.y2k .door:nth-child(4n+2) .flap{background:linear-gradient(170deg,#ffffffe6 0,#ffffff00 42%),linear-gradient(135deg,#63d8ff,#d4f5ff 50%,#4cc4ff);color:var(--ink2)}
+.y2k .door.open .flap{color:transparent}
+.y2k .flap::after{width:14px;height:14px;background:radial-gradient(circle at 35% 30%,#fff,#a58cff 70%)}
+.y2k .door.locked .flap{filter:saturate(.55) brightness(.92)}
+.y2k .door .behind span{background:#ffffffe0;color:var(--ink2);font-family:system-ui,sans-serif;font-weight:800}
+
+.y2k #modal{background:radial-gradient(circle at 20% 15%,#ff9fe0d9,#0000 45%),#3b2483e6}
+.y2k .inside{background:var(--holo);color:var(--ink2);border:5px solid #fff;border-radius:44px;padding-top:24px;box-shadow:0 0 0 4px #b9a6ff,0 24px 60px #1a0850aa}
+.y2k .inside .art{border-radius:28px;border:4px solid #fff;box-shadow:0 8px 24px #6a3df055}
+.y2k .mdate{display:inline-block;background:#fff;color:var(--violet);font-weight:900;padding:4px 14px;border-radius:30px}
+.y2k .inside h2{font:900 27px/1.15 system-ui,sans-serif}
+.y2k .idea{background:#ffffffb3;border:2px solid #fff;border-radius:22px}
+.y2k .idea small{color:#b31580}
+.y2k .leaf{border:3px solid #fff;background:linear-gradient(170deg,#ffffffb3 0,#ffffff00 40%),linear-gradient(135deg,#ff8fd8,#8b6cff 55%,#4cc4ff)}
+.y2k .knob{background:radial-gradient(circle at 35% 30%,#fff,#a58cff 70%)}
+.y2k .seal{background:var(--chrome);color:var(--ink2);border:4px solid #fff;font-family:system-ui,sans-serif;font-weight:900}
+.y2k .x{background:#fff;color:var(--violet);border:2px solid #b9a6ff}
+.y2k #toast{background:#fff;color:var(--ink2);box-shadow:0 6px 20px #6a3df066}
+@media(min-width:780px){.y2k h1{font-size:40px}}
+
+.y2k #countdown{font-family:inherit;color:var(--ink2);font-weight:800}
+.y2k .team-details,.y2k .small-action{border:2px solid #fff;border-radius:22px;background:#ffffffa6;color:var(--ink2)}
+.y2k .team-details summary,.y2k #team-content a{color:#54239b}
+.y2k button:focus-visible,.y2k input:focus-visible,.y2k .team-details summary:focus-visible{outline-color:#54239b}
+.y2k .photo,.y2k .card{width:calc(100% - 12px)}
+@media(max-width:400px){.y2k .logo{font-size:12px;padding:5px 8px}.y2k header nav button{padding:6px 8px}.y2k .inside{padding-top:24px}.y2k h1{font-size:30px}}

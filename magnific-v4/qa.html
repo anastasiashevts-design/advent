@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Проверка адаптивности календаря V4</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;background:#eee;color:#151515;margin:20px}
+h1{font-size:24px}#results{white-space:pre-wrap;background:#fff;padding:16px;border-radius:8px}
+.panel{margin:24px 0}.panel h2{font-size:18px;margin:0 0 8px}.frame-wrap{position:relative;overflow:hidden;max-width:100%;background:#171010}
+iframe{border:0;display:block;transform-origin:top left;background:#170909}
+.pass{color:#176834}.fail{color:#a51424}
+</style>
+<h1>Проверка адаптивности V4</h1>
+<p>Четыре изолированных демо-окна; тест не меняет прогресс обычного календаря.</p>
+<div id="results" aria-live="polite">Идёт проверка…</div><div id="frames"></div>
+<script>
+const widths=[360,390,768,1440],height=900,results=[],frames=[];
+const out=document.getElementById('results'), root=document.getElementById('frames');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function resize(){for(const {box,frame,width} of frames){const scale=Math.min(1,box.clientWidth/width);frame.style.transform='scale('+scale+')';box.style.height=(height*scale)+'px';}}
+window.addEventListener('resize',resize);
+function check(w,d,frame,desc,condition){results.push({w,desc,ok:!!condition});}
+async function test(w,frame){
+  const d=frame.contentDocument,win=frame.contentWindow,sel=s=>d.querySelector(s),rect=s=>sel(s).getBoundingClientRect();
+  const fit=s=>rect(s).left>=-1&&rect(s).right<=d.documentElement.clientWidth+1;
+  check(w,d,frame,'ширина viewport',win.innerWidth===w);
+  check(w,d,frame,'шапка, логотип, управление',fit('header')&&fit('nav')&&fit('#snd')&&rect('.logo').right<=rect('nav').left+1);
+  check(w,d,frame,'12 игрушек, фон ёлки',d.querySelectorAll('.toy').length===12&&fit('.photo')&&getComputedStyle(sel('.photo')).backgroundImage!=='none');
+  check(w,d,frame,'нет горизонтального переполнения',d.documentElement.scrollWidth<=d.documentElement.clientWidth+1);
+  check(w,d,frame,'пустые открытые дни',sel('#count').textContent.includes('0 из 12'));
+  sel('[data-view="box"]').click();await wait(40);
+  check(w,d,frame,'12 окошек в пределах экрана',d.querySelectorAll('.door').length===12&&fit('.card')&&[...d.querySelectorAll('.door')].every(b=>b.getBoundingClientRect().width>=40));
+  sel('#day').value=11;sel('#day').dispatchEvent(new win.Event('input',{bubbles:true}));sel('#today').focus();sel('#today').click();
+  await wait(1300);
+  check(w,d,frame,'модальное окно и кнопка закрытия',!sel('#modal').hidden&&fit('.win')&&fit('.x')&&d.activeElement===sel('.x'));
+  check(w,d,frame,'полноразмерная картинка и доступ к тексту',getComputedStyle(sel('#mart')).backgroundImage.includes('p11.jpg')&&sel('#mtitle').textContent==='Пора на работу'&&sel('#mwish').textContent.length>0);
+  check(w,d,frame,'видеослот скрыт при отсутствии файла',sel('#intro-slot').hidden);
+  win.dispatchEvent(new win.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+  check(w,d,frame,'Escape закрывает окно и возвращает фокус',sel('#modal').hidden&&d.activeElement===sel('#today'));
+  sel('[data-view="tree"]').click();sel('#day').value=0;sel('#day').dispatchEvent(new win.Event('input',{bubbles:true}));
+  sel('[data-theme="punk"]').click();await wait(100);
+  check(w,d,frame,'Панк: тема активна, ёлка видима',d.body.classList.contains('punk')&&sel('[data-theme="punk"]').getAttribute('aria-pressed')==='true'&&fit('.photo')&&!sel('#tree').hidden);
+  check(w,d,frame,'Панк: шапка и переключатель помещаются',fit('header')&&fit('#snd')&&fit('#themes')&&rect('.logo').right<=rect('header nav').left+1&&d.documentElement.scrollWidth<=w+1);
+  sel('[data-view="box"]').click();
+  check(w,d,frame,'Панк: все окошки и выбранная тема',fit('.card')&&d.querySelectorAll('.door').length===12&&sel('[data-theme="punk"]').getAttribute('aria-pressed')==='true');
+  sel('#today').focus();sel('#today').click();await wait(1300);
+  check(w,d,frame,'Панк: открытая карточка и рисунок из архива',!sel('#modal').hidden&&fit('.win')&&fit('.x')&&win.getComputedStyle(sel('#mart'),'::before').backgroundImage.includes('punk.jpg')&&sel('#mtitle').textContent==='Коза против 2026');
+  win.dispatchEvent(new win.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+  check(w,d,frame,'Панк: Escape и фокус',sel('#modal').hidden&&d.activeElement===sel('#today'));
+  sel('[data-theme="y2k"]').click();await wait(100);
+  check(w,d,frame,'Y2K: тема активна, шапка и переключатель помещаются',d.body.classList.contains('y2k')&&!d.body.classList.contains('punk')&&sel('[data-theme="y2k"]').getAttribute('aria-pressed')==='true'&&fit('header')&&fit('#snd')&&fit('#themes')&&rect('.logo').right<=rect('header nav').left+1&&d.documentElement.scrollWidth<=w+1);
+  check(w,d,frame,'Y2K: окошки в пределах экрана',fit('.card')&&d.querySelectorAll('.door').length===12);
+  sel('[data-view="tree"]').click();
+  check(w,d,frame,'Y2K: ёлка видима',fit('.photo')&&!sel('#tree').hidden&&win.getComputedStyle(sel('.photo'),'::before').backgroundImage.includes('tree.jpg'));
+  sel('#today').focus();sel('#today').click();await wait(1300);
+  check(w,d,frame,'Y2K: карточка, изображение из архива',!sel('#modal').hidden&&fit('.win')&&fit('.x')&&win.getComputedStyle(sel('#mart'),'::before').backgroundImage.includes('y2k.jpg')&&sel('#mtitle').textContent==='Коза против 2026');
+  win.dispatchEvent(new win.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+  check(w,d,frame,'Y2K: Escape закрывает и возвращает фокус',sel('#modal').hidden&&d.activeElement===sel('#today'));
+  sel('[data-view="box"]').click();
+  sel('[data-theme="pap"]').click();
+  check(w,d,frame,'Смена темы сохраняет прогресс',!d.body.classList.contains('punk')&&sel('#count').textContent.includes('1 из 12')&&sel('[data-view="box"]').getAttribute('aria-pressed')==='true');
+  sel('[data-view="tree"]').click();sel('#day').value=-1;sel('#day').dispatchEvent(new win.Event('input',{bubbles:true}));
+  check(w,d,frame,'До 31 декабря все закрыты, счётчик видим',sel('#today').disabled&&!sel('#countdown').hidden&&d.querySelectorAll('.toy.locked').length===12);
+  sel('#day').value=0;sel('#day').dispatchEvent(new win.Event('input',{bubbles:true}));
+}
+(async()=>{
+ for(const w of widths){
+  const panel=document.createElement('section');panel.className='panel';const label=document.createElement('h2');label.textContent=w+' px';panel.append(label);
+  const box=document.createElement('div');box.className='frame-wrap';const frame=document.createElement('iframe');frame.title='Календарь '+w+' px';frame.width=w;frame.height=height;frame.src='index.html?demo=1&qa=1';box.append(frame);panel.append(box);root.append(panel);frames.push({box,frame,width:w});resize();
+  await new Promise(r=>frame.addEventListener('load',r,{once:true}));
+  try{await test(w,frame);}catch(e){results.push({w,desc:'ошибка: '+e.message,ok:false})}
+  out.textContent=results.map(r=>(r.ok?'✓':'✕')+' '+r.w+' px · '+r.desc).join('\n');
+ }
+ const failures=results.filter(r=>!r.ok).length;out.className=failures?'fail':'pass';out.textContent=(failures?'Есть замечания: '+failures:'Все проверки пройдены: '+results.length)+'\n\n'+out.textContent;
+})();
+</script>
+
