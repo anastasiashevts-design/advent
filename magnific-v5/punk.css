@@ -1,0 +1,73 @@
+/* Панк-зин: ксерокс, скотч, рваная бумага, кислота */
+body.punk{--pink:#ff2e93;--lime:#c8ff1a;--paper:#f1ece0;--blk:#0b0b0b;--head:Impact,'Roboto Condensed','Arial Narrow','Liberation Sans Narrow',sans-serif;
+  color:var(--paper);font-family:'Courier New','Liberation Mono',monospace;
+  background:radial-gradient(circle at 100% 0,#ff2e9355 0,transparent 28%),radial-gradient(circle at 0 65%,#c8ff1a2e 0,transparent 26%),radial-gradient(#ffffff26 1px,transparent 1.6px) 0 0/8px 8px,#101010 fixed}
+.punk .logo{font:400 15px/1.2 var(--head);text-transform:uppercase;background:var(--paper);color:var(--blk);padding:6px 10px;rotate:-2deg;margin-right:auto;box-shadow:4px 4px 0 var(--pink)}
+.punk header nav,.punk .themes{border:2px solid var(--paper);border-radius:0;background:var(--blk)}
+.punk nav button{border-radius:0;font-family:var(--head);text-transform:uppercase;letter-spacing:.04em}
+.punk nav button.on{background:var(--lime);color:var(--blk)}
+.punk #snd{border-radius:0;border:2px solid var(--paper);rotate:4deg}
+.punk .dates{display:inline-block;background:var(--pink);color:var(--blk);font-weight:700;padding:3px 10px;rotate:-1.5deg;letter-spacing:.12em}
+.punk h1{font:400 38px/1.3 var(--head);text-transform:uppercase}
+.punk h1,.punk h1 em{font-style:normal}
+.punk h1 em{background:var(--lime);color:var(--blk);padding:0 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.punk .sub{opacity:1;background:var(--paper);color:var(--blk);padding:12px 14px;rotate:.8deg;clip-path:polygon(0 6%,12% 0,31% 5%,55% 1%,78% 6%,100% 0,98% 52%,100% 95%,80% 100%,58% 94%,34% 100%,13% 95%,0 100%,2% 48%)}
+.punk .garland svg path{stroke:var(--paper);stroke-dasharray:7 4}
+.punk #bulbs i{border-radius:0;border:0;rotate:12deg;background:#444}
+.punk #bulbs i:nth-child(odd){rotate:-12deg}
+.punk #bulbs i.lit{background:var(--lime);box-shadow:3px 3px 0 var(--pink)}
+.punk .cta{border-radius:0;background:var(--lime);color:var(--blk);font:400 19px var(--head);text-transform:uppercase;border:2px solid var(--blk);box-shadow:6px 6px 0 var(--pink);rotate:-1.2deg}
+.punk .demo{border-radius:0;border-color:var(--paper);opacity:.85}
+.punk .demo input{accent-color:var(--pink)}
+
+/* ёлка: чёрно-белый ксерокс с растром */
+.punk .photo{background:none;border-radius:0;box-shadow:10px 10px 0 var(--pink),-7px -7px 0 var(--lime);isolation:isolate}
+.punk .photo::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/tree-punk.jpg) center/cover;box-shadow:inset 0 0 0 9px var(--paper)}
+.punk .photo::after{content:"";position:absolute;left:32%;top:-12px;width:36%;height:30px;background:#e6dcc0cc;rotate:-3deg;pointer-events:none}
+.punk .tag{clip-path:polygon(4% 8%,96% 0,100% 90%,6% 100%);font-family:var(--head);background:var(--paper);color:var(--blk);rotate:-4deg}
+.punk .toy.locked .tag{background:var(--blk);color:var(--paper)}
+.punk .toy.now .tag{background:var(--lime);color:var(--blk)}
+.punk .toy.open .tag{background:var(--pink);color:var(--blk)}
+.punk .toy.ready::before,.punk .toy.now::before{border-radius:0;background:var(--pink);opacity:.55;clip-path:polygon(50% 0,59% 28%,88% 10%,74% 41%,100% 52%,71% 61%,86% 90%,57% 72%,46% 100%,38% 71%,9% 87%,26% 59%,0 46%,29% 38%,13% 9%,42% 27%)}
+.punk .toy.now::before{background:var(--lime);opacity:.9}
+.punk .star{fill:var(--pink);stroke:var(--paper);stroke-width:5}
+
+/* окошки */
+.punk .card{border-radius:0;border:0;outline:0;background:radial-gradient(#0003 1px,transparent 1.6px) 0 0/7px 7px,var(--paper);box-shadow:10px 10px 0 var(--pink),-7px -7px 0 var(--lime)}
+.punk .cardtitle{font:400 10cqw var(--head);text-transform:uppercase;color:var(--blk);text-shadow:3px 3px 0 var(--pink)}
+.punk .door,.punk .behind,.punk .flap{border-radius:0}
+.punk .door{box-shadow:none;background:var(--blk)}
+.punk .door .flap{font:400 11cqw var(--head);background:radial-gradient(#ffffff2e 1px,transparent 1.6px) 0 0/6px 6px,var(--blk);color:var(--paper);box-shadow:none;border:2px solid var(--blk)}
+.punk .door:nth-child(3n) .flap{background:radial-gradient(#0003 1px,transparent 1.6px) 0 0/6px 6px,var(--pink);color:var(--blk)}
+.punk .door:nth-child(4n+2) .flap{background:radial-gradient(#0003 1px,transparent 1.6px) 0 0/6px 6px,var(--lime);color:var(--blk)}
+.punk .flap::after{width:26px;height:10px;border-radius:0;top:5px;right:6px;background:#e6dcc0cc;box-shadow:none;rotate:24deg}
+.punk .door.open .flap{color:transparent}
+.punk .door .behind span{font-family:var(--head);text-transform:uppercase;background:var(--paper);color:var(--blk)}
+
+/* открытый день */
+.punk #modal{background:radial-gradient(#ff2e9340 1px,transparent 1.6px) 0 0/9px 9px,#060606f2}
+.punk .inside{border-radius:0;border:0;background:radial-gradient(#0002 1px,transparent 1.6px) 0 0/7px 7px,var(--paper);color:var(--blk);padding-top:26px;box-shadow:10px 10px 0 var(--pink),-7px -7px 0 var(--lime)}
+.punk .inside .art{border-radius:0;border:5px solid var(--blk);rotate:-1.5deg}
+.punk .mdate{display:inline-block;background:var(--blk);color:var(--lime);padding:3px 10px}
+.punk .inside h2{font:400 30px/1.15 var(--head);text-transform:uppercase}
+.punk .idea{border-radius:0;border:2px solid var(--blk);background:#fff8;rotate:1deg}
+.punk .idea small{color:#c4005f}
+.punk .leaf{border-radius:0;border:0;background:radial-gradient(#ffffff2e 1px,transparent 1.6px) 0 0/7px 7px,var(--blk)}
+.punk .leaf.l{border-right:4px dashed var(--pink)}
+.punk .knob{border-radius:0;background:var(--lime)}
+.punk .seal{border-radius:0;background:var(--lime);color:var(--blk);font-family:var(--head);rotate:-8deg;box-shadow:6px 6px 0 var(--pink)}
+.punk .x{border-radius:0;background:var(--blk);color:var(--paper);border:2px solid var(--paper)}
+.punk #toast{border-radius:0;background:var(--lime);color:var(--blk)}
+@media(min-width:780px){.punk h1{font-size:44px}}
+
+/* Keep the original punk styling with legible interactive states. */
+.punk #countdown{color:var(--lime);font-family:var(--head)}
+.punk .team-details,.punk .small-action{border-radius:0;border:2px solid var(--blk);color:var(--blk)}
+.punk .team-details summary,.punk #team-content a{color:#a40046}
+.punk button:focus-visible,.punk input:focus-visible{outline-color:var(--lime)}
+.punk .inside button:focus-visible,.punk .inside summary:focus-visible{outline-color:#9b0050}
+.punk .photo,.punk .card{width:calc(100% - 12px)}
+@media(max-width:400px){.punk .logo{font-size:12px;padding:5px 6px}.punk header nav button{padding:6px 7px}.punk .inside{padding-top:26px}}
+
+
+.punk .photo{aspect-ratio:2/3}.punk .entry-panel .dates{background:none;color:#d9a94e;rotate:0;padding:0}.punk #bulbs i{translate:-50% -1px}
