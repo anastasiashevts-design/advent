@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Каникулы со вспышкой</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="punk.css"><link rel="stylesheet" href="entry.css?v=peek"></head>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Каникулы со вспышкой</title><link rel="stylesheet" href="style.css?v=holiday-guide"><link rel="stylesheet" href="punk.css"><link rel="stylesheet" href="entry.css?v=peek"></head>
 <body>
 <section id="entry" hidden aria-labelledby="entry-title">
   <div class="entry-panel">
@@ -42,6 +42,14 @@
       <div class="art" id="mart" aria-hidden="true"></div>
       <p class="mdate" id="mdate"></p><h2 id="mtitle"></h2><p id="mwish"></p>
       <div class="idea"><small>Идея на сегодня</small><span id="midea"></span></div>
+      <details id="holiday-guide" class="team-details holiday-guide" hidden>
+        <summary id="guide-title"></summary>
+        <div id="guide-content"></div>
+      </details>
+      <section id="bonus-clip" class="bonus-clip" hidden aria-labelledby="bonus-title">
+        <p id="bonus-title"></p>
+        <video id="bonus-video" controls playsinline preload="metadata" aria-labelledby="bonus-title"></video>
+      </section>
       <details class="team-details" id="team-details" hidden>
         <summary>Мем и рекомендация команды</summary>
         <div id="team-content"></div>
@@ -57,8 +65,8 @@
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="../team.js"></script>
-<script src="days.js"></script>
-<script src="app.js?v=peek"></script>
+<script src="days.js?v=holiday-guide"></script>
+<script src="app.js?v=holiday-guide"></script>
 </body></html>
 
 

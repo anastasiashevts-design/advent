@@ -64,6 +64,7 @@ function pick(i,el){
   stopIntro();
   $('#intro-replay').hidden=!d.introVideo;
   resetTeam(i);
+  renderHoliday(d);
   $('#mdate').textContent=name(i);$('#mtitle').textContent=d.title;$('#mwish').textContent=d.wish;$('#midea').textContent=d.idea;$('#seal').textContent=d.day;
   const seen=opened.has(i);
   const showVideo=!!d.introVideo&&!introSeen();
@@ -84,7 +85,7 @@ function pick(i,el){
 }
 function close(){
   if(modal.hidden)return;
-  clearTimeout(revealTimer);stopIntro();clearTeam();modal.hidden=true;cur=-1;inside.inert=false;
+  clearTimeout(revealTimer);stopIntro();clearTeam();clearHoliday();modal.hidden=true;cur=-1;inside.inert=false;
   $('header').inert=false;$('main').inert=false;document.body.classList.remove('modal-open');
   if(returnFocus?.isConnected) returnFocus.focus({preventScroll:true});
 }
@@ -140,6 +141,25 @@ function refresh(){
   if(next!==today){today=next;if(cur>today)close();render();}
   countdown();
 }
+// Optional holiday recommendations and an uploaded bonus clip, shared by both themes.
+const guide=$('#holiday-guide'), guideContent=$('#guide-content'), bonus=$('#bonus-clip'), bonusVideo=$('#bonus-video');
+function clearHoliday(){
+  guide.hidden=true;guide.open=false;guideContent.replaceChildren();
+  bonus.hidden=true;bonusVideo.pause();if(bonusVideo.hasAttribute('src')){bonusVideo.removeAttribute('src');bonusVideo.load();}
+}
+function renderHoliday(d){
+  clearHoliday();
+  if(d.guide){
+    const t=d.guide;
+    $('#guide-title').textContent=t.title;
+    const p=document.createElement('p');p.textContent=t.text;guideContent.append(p);
+    if(t.items?.length){const ul=document.createElement('ul');for(const item of t.items){const li=document.createElement('li');li.textContent=item;ul.append(li);}guideContent.append(ul);}
+    if(t.note){const note=document.createElement('p');note.textContent=t.note;guideContent.append(note);}
+    guide.hidden=false;
+  }
+  if(d.bonusVideo){$('#bonus-title').textContent=d.bonusVideo.title;bonusVideo.src=d.bonusVideo.src;bonusVideo.muted=!sound;bonus.hidden=false;}
+}
+
 // 1 January's intro is shown before the card, once per real/demo progress.
 const introVideo=$('#intro-video'), introSlot=$('#intro-slot'), dayContent=$('#day-content');
 let introActive=false,introDone=false;

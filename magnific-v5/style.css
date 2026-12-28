@@ -146,3 +146,16 @@ body.choosing{overflow:hidden}
 #intro-replay{display:block;margin:8px auto}
 #day-content[hidden],#intro-slot[hidden]{display:none!important}
 @media(max-width:400px){#entry{padding:16px}.entry-themes{gap:12px}.entry-panel h1{margin-bottom:20px}}
+
+/* Holiday recommendations and the landscape video bonus. */
+.holiday-guide summary{line-height:1.4}
+#guide-content{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+#guide-content p{margin:10px 0 0}
+#guide-content ul{padding-inline-start:19px;margin:10px 0 0}
+#guide-content li+li{margin-top:5px}
+.bonus-clip{margin:14px 0;padding:10px;border:1px solid #9a2a2077;border-radius:10px;text-align:left}
+#bonus-title{margin:0 0 8px;font-size:13px;font-weight:700;color:#781b16}
+#bonus-video{display:block;width:100%;aspect-ratio:960/444;object-fit:contain;background:#000;border-radius:6px}
+.punk .bonus-clip{border-radius:0;border:2px solid var(--blk)}
+.punk #bonus-title{color:#a40046}
+.punk #bonus-video{border-radius:0}
