@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Каникулы со вспышкой</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="punk.css"><link rel="stylesheet" href="entry.css"></head>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Каникулы со вспышкой</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="punk.css"><link rel="stylesheet" href="entry.css?v=peek"></head>
 <body>
 <section id="entry" hidden aria-labelledby="entry-title">
   <div class="entry-panel">
@@ -9,7 +9,7 @@
       <button type="button" class="entry-choice pap-choice" data-entry-theme="pap"><span class="choice-mark" aria-hidden="true">✧</span><span class="choice-name">Папарацци</span><span class="choice-arrow" aria-hidden="true">↗</span></button>
       <button type="button" class="entry-choice punk-choice" data-entry-theme="punk"><span class="choice-mark" aria-hidden="true">✷</span><span class="choice-name">Панк</span><span class="choice-arrow" aria-hidden="true">↗</span></button>
     </div>
-    <button id="preview-toggle" class="preview-access" type="button" aria-label="Предпросмотр календаря" title="Предпросмотр календаря"><span aria-hidden="true">✦</span> Предпросмотр</button>
+    <button id="preview-toggle" class="preview-access" type="button" aria-label="Подсмотреть календарь" title="Подсмотреть календарь"><span aria-hidden="true">✦</span> Подсмотреть</button>
   </div>
 </section>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -29,10 +29,9 @@
     <nav class="themes" id="themes" aria-label="Тема картинок"><button class="on" data-theme="pap" aria-pressed="true">Папарацци</button><button data-theme="punk" aria-pressed="false">Панк</button></nav><br>
     <button id="today" class="cta"></button>
     <label class="demo" hidden><span>Демо: перемотать время · <b id="dl"></b></span><input id="day" type="range" min="-1" max="11" value="-1"></label>
-    <button id="preview-calendar" class="preview-access" type="button" aria-label="Предпросмотр календаря" title="Предпросмотр календаря"><span aria-hidden="true">✦</span> Предпросмотр</button>
   </aside>
-  <section id="tree" class="view"><div class="photo" id="photo"></div></section>
-  <section id="box" class="view" hidden><div class="card"><div class="cardtitle">с новым годом</div><div class="grid" id="grid"></div></div></section>
+  <section id="tree" class="view"><div class="calendar-actions"><button id="preview-tree" class="preview-access" type="button" aria-label="Подсмотреть календарь" title="Подсмотреть календарь"><span aria-hidden="true">✦</span> Подсмотреть</button></div><div class="photo" id="photo"></div></section>
+  <section id="box" class="view" hidden><div class="calendar-actions"><button id="preview-box" class="preview-access" type="button" aria-label="Подсмотреть календарь" title="Подсмотреть календарь"><span aria-hidden="true">✦</span> Подсмотреть</button></div><div class="card"><div class="cardtitle">с новым годом</div><div class="grid" id="grid"></div></div></section>
 </main>
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle" hidden>
   <div class="win">
@@ -59,7 +58,7 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="../team.js"></script>
 <script src="days.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=peek"></script>
 </body></html>
 
 
