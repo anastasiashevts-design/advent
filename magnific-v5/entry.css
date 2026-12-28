@@ -21,13 +21,14 @@
 #entry .punk-choice:hover{transform:translateY(-4px) rotate(1deg)}
 #preview-toggle{display:block;margin:30px 0 0 auto;width:44px;height:44px;color:#d9a94e;font-size:14px;opacity:.32;border-radius:50%;transition:opacity .2s;touch-action:manipulation}
 #preview-toggle:hover,#preview-toggle:focus-visible{opacity:1}
-body:not(.punk) main h1{font:400 clamp(37px,6vw,56px)/1.04 var(--script);letter-spacing:0;margin:12px 0 14px}
-body:not(.punk) main h1 em{font-style:normal;color:#ffad96}
+body:not(.punk) main h1{font:400 clamp(24px,3.4vw,31px)/1.24 Georgia,serif;letter-spacing:-.025em;margin:18px 0 20px;color:var(--cream)}
+body:not(.punk) main h1 br{display:none}
+body:not(.punk) main h1 em{display:block;margin-top:5px;font:400 clamp(37px,5.6vw,47px)/1.17 var(--script);letter-spacing:0;color:#ffb8a2;text-wrap:balance}
 body:not(.punk) .inside h2{font:400 39px/1.04 var(--script);margin:8px 0 12px}
 body:not(.punk) .cardtitle{font:400 10cqw/1 var(--script)}
 body:not(.punk) .logo{font:400 clamp(18px,3vw,25px)/1.08 var(--script);text-wrap:balance}
 @media(max-width:560px){#entry .entry-themes{grid-template-columns:1fr;gap:22px;max-width:340px;margin:auto}#entry .entry-choice{min-height:112px}#entry .entry-panel h1{margin-bottom:30px}#entry .pap-choice .choice-mark{top:7px;font-size:15px}#preview-toggle{margin-top:20px}}
-@media(max-width:375px){body:not(.punk) .logo{font-size:18px}body:not(.punk) main h1{font-size:37px}}
+@media(max-width:375px){body:not(.punk) .logo{font-size:18px}body:not(.punk) main h1{font-size:24px}body:not(.punk) main h1 em{font-size:37px}}
 @media(prefers-reduced-motion:reduce){#entry .entry-choice,#preview-toggle{transition:none}}
 
 /* Discreet but discoverable preview control, including after theme selection. */
