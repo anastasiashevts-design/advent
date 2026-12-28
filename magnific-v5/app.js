@@ -232,11 +232,12 @@ function setupThemes(){
     entry.querySelector('[data-entry-theme="'+selected+'"]').focus({preventScroll:true});
   }else if(!qa&&today===1&&!introSeen()){pick(1,$('#today'));}
 }
-const previewToggle=$('#preview-toggle');
-previewToggle.setAttribute('aria-label',demo?'Выйти из предпросмотра':'Предпросмотр календаря');
-previewToggle.title=previewToggle.getAttribute('aria-label');
-previewToggle.textContent=demo?'×':'✦';
-previewToggle.onclick=()=>{const next=new URL(location.href);next.search='';if(!demo)next.searchParams.set('demo','1');location.assign(next.href);};
+for(const previewToggle of document.querySelectorAll('.preview-access')){
+  previewToggle.setAttribute('aria-label',demo?'Выйти из предпросмотра':'Предпросмотр календаря');
+  previewToggle.title=previewToggle.getAttribute('aria-label');
+  previewToggle.innerHTML=demo?'<span aria-hidden="true">×</span> Выйти из демо':'<span aria-hidden="true">✦</span> Предпросмотр';
+  previewToggle.onclick=()=>{const next=new URL(location.href);next.search='';if(!demo)next.searchParams.set('demo','1');if(previewToggle.id==='preview-calendar')next.searchParams.set('theme',document.body.classList.contains('punk')?'punk':'pap');location.assign(next.href);};
+}
 $('.demo').hidden=!demo;
 $('#day').value=demoDay;
 $('#today').onclick=()=>pick(today,toys[today]);

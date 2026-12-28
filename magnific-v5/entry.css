@@ -29,3 +29,11 @@ body:not(.punk) .logo{font:400 clamp(18px,3vw,25px)/1.08 var(--script);text-wrap
 @media(max-width:560px){#entry .entry-themes{grid-template-columns:1fr;gap:22px;max-width:340px;margin:auto}#entry .entry-choice{min-height:112px}#entry .entry-panel h1{margin-bottom:30px}#entry .pap-choice .choice-mark{top:7px;font-size:15px}#preview-toggle{margin-top:20px}}
 @media(max-width:375px){body:not(.punk) .logo{font-size:18px}body:not(.punk) main h1{font-size:37px}}
 @media(prefers-reduced-motion:reduce){#entry .entry-choice,#preview-toggle{transition:none}}
+
+/* Discreet but discoverable preview control, including after theme selection. */
+#preview-toggle,.preview-access{display:flex;align-items:center;gap:6px;position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:6;width:auto;height:auto;margin:0;padding:9px 12px;min-height:40px;font:500 12px/1.2 system-ui,sans-serif;letter-spacing:.01em;color:#f4e6c8;background:#2e0b0de8;border:1px solid #d9a94e99;border-radius:24px;opacity:.9;box-shadow:0 5px 18px #0004;touch-action:manipulation}
+.preview-access span{font-size:17px;line-height:1;color:#eac879}
+#preview-toggle:hover,.preview-access:hover,.preview-access:focus-visible{opacity:1;background:#5b171b;border-color:#f4e6c8}
+.punk #preview-calendar{border-radius:0;color:#f1ece0;border:1px solid #c8ff1a;background:#101010;box-shadow:3px 3px 0 #ff2e93}
+.punk #preview-calendar span{color:#c8ff1a}
+@media(max-width:560px){#entry{padding-bottom:76px}.preview-access{right:12px;bottom:12px}}
