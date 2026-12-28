@@ -233,10 +233,10 @@ function setupThemes(){
   }else if(!qa&&today===1&&!introSeen()){pick(1,$('#today'));}
 }
 for(const previewToggle of document.querySelectorAll('.preview-access')){
-  previewToggle.setAttribute('aria-label',demo?'Выйти из предпросмотра':'Предпросмотр календаря');
+  previewToggle.setAttribute('aria-label',demo?'Не подглядывать — выйти из предпросмотра':'Подсмотреть календарь');
   previewToggle.title=previewToggle.getAttribute('aria-label');
-  previewToggle.innerHTML=demo?'<span aria-hidden="true">×</span> Выйти из демо':'<span aria-hidden="true">✦</span> Предпросмотр';
-  previewToggle.onclick=()=>{const next=new URL(location.href);next.search='';if(!demo)next.searchParams.set('demo','1');if(previewToggle.id==='preview-calendar')next.searchParams.set('theme',document.body.classList.contains('punk')?'punk':'pap');location.assign(next.href);};
+  previewToggle.innerHTML=demo?'<span aria-hidden="true">×</span> Не подглядывать':'<span aria-hidden="true">✦</span> Подсмотреть';
+  previewToggle.onclick=()=>{const next=new URL(location.href);next.search='';if(!demo)next.searchParams.set('demo','1');if(previewToggle.id!=='preview-toggle'){next.searchParams.set('theme',document.body.classList.contains('punk')?'punk':'pap');next.searchParams.set('view',$('#box').hidden?'tree':'box');}location.assign(next.href);};
 }
 $('.demo').hidden=!demo;
 $('#day').value=demoDay;
@@ -262,6 +262,7 @@ document.querySelectorAll('header nav button').forEach(b=>b.onclick=()=>{
 });
 addEventListener('storage',e=>{if(e.key===key||e.key===null){opened=readOpened();render();}});
 addEventListener('focus',refresh);addEventListener('pageshow',refresh);document.addEventListener('visibilitychange',refresh);
+if(params.get('view')==='box')document.querySelector('header nav button[data-view="box"]').click();
 render();refresh();setupThemes();setInterval(refresh,1000);
 const c=$('#snow'),g=c.getContext('2d'),F=Array.from({length:70},()=>[Math.random(),Math.random(),Math.random()*1.8+.4]);
 function size(){c.width=innerWidth;c.height=innerHeight}size();addEventListener('resize',size);
