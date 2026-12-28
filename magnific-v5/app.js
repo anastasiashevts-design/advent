@@ -78,6 +78,7 @@ function pick(i,el){
     if(modal.hidden || cur!==i) return;
     if(i>(demo?demoDay:dayAt())) {close();refresh();return;}
     win.classList.add('go');inside.inert=false;
+    window.adventTrack?.('day_open', {date:d.date, theme:document.body.classList.contains('punk')?'punk':'pap', first_open:!seen});
     if(!showVideo){save(i);render();if(!seen)ding(i);}
   };
   if(showVideo){reveal();startIntro(d);}
@@ -183,6 +184,20 @@ function finishIntro(){
 }
 $('#intro-skip').onclick=finishIntro;
 $('#intro-replay').onclick=()=>{if(cur>=0)startIntro(D[cur])};
+// Record actual playback, not merely displaying a video player.
+for(const [video,clip] of [[introVideo,'jan01-intro'],[bonusVideo,'jan11-office']]){
+  let started=false;
+  video.addEventListener('loadstart',()=>{started=false;});
+  video.addEventListener('playing',()=>{
+    if(started||cur<0||modal.hidden)return;
+    started=true;
+    window.adventTrack?.('video_start',{clip,date:D[cur].date,theme:document.body.classList.contains('punk')?'punk':'pap'});
+  });
+  video.addEventListener('ended',()=>{
+    if(cur<0||modal.hidden)return;
+    window.adventTrack?.('video_complete',{clip,date:D[cur].date,theme:document.body.classList.contains('punk')?'punk':'pap'});
+  });
+}
 introVideo.addEventListener('ended',finishIntro);
 introVideo.addEventListener('error',()=>{if(introActive){finishIntro();toast('Видео не загрузилось. Можно продолжить к карточке.')}});
 // Reuse the original calendar's already-published anonymous team contributions.
@@ -237,7 +252,10 @@ function setupThemes(){
     document.body.classList.toggle('punk',id==='punk');
     for(const [x,y,i] of (id==='punk'?PUNK_T:T)){toys[i].style.left=x/1400*100+'%';toys[i].style.top=y/2100*100+'%'}
     buttons.forEach(b=>{const on=b.dataset.theme===id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
-    if(persist&&!qa)try{localStorage.setItem(key+'-theme',id);}catch{}
+    if(persist){
+      window.adventTrack?.('theme_selected',{theme:id});
+      if(!qa)try{localStorage.setItem(key+'-theme',id);}catch{}
+    }
   }
   function enter(id){
     apply(id,true);entry.hidden=true;$('header').inert=false;$('main').inert=false;document.body.classList.remove('choosing');
@@ -250,7 +268,10 @@ function setupThemes(){
   if(!qa&&!THEMES.some(t=>t.id===wanted)){
     entry.hidden=false;$('header').inert=true;$('main').inert=true;document.body.classList.add('choosing');
     entry.querySelector('[data-entry-theme="'+selected+'"]').focus({preventScroll:true});
-  }else if(!qa&&today===1&&!introSeen()){pick(1,$('#today'));}
+  }else if(!qa){
+    window.adventTrack?.('theme_selected',{theme:selected});
+    if(today===1&&!introSeen())pick(1,$('#today'));
+  }
 }
 for(const previewToggle of document.querySelectorAll('.preview-access')){
   previewToggle.setAttribute('aria-label',demo?'Не подглядывать — выйти из предпросмотра':'Подсмотреть календарь');
