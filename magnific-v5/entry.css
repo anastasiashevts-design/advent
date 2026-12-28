@@ -34,6 +34,16 @@ body:not(.punk) .logo{font:400 clamp(18px,3vw,25px)/1.08 var(--script);text-wrap
 #preview-toggle,.preview-access{display:flex;align-items:center;gap:6px;position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:6;width:auto;height:auto;margin:0;padding:9px 12px;min-height:40px;font:500 12px/1.2 system-ui,sans-serif;letter-spacing:.01em;color:#f4e6c8;background:#2e0b0de8;border:1px solid #d9a94e99;border-radius:24px;opacity:.9;box-shadow:0 5px 18px #0004;touch-action:manipulation}
 .preview-access span{font-size:17px;line-height:1;color:#eac879}
 #preview-toggle:hover,.preview-access:hover,.preview-access:focus-visible{opacity:1;background:#5b171b;border-color:#f4e6c8}
-.punk #preview-calendar{border-radius:0;color:#f1ece0;border:1px solid #c8ff1a;background:#101010;box-shadow:3px 3px 0 #ff2e93}
-.punk #preview-calendar span{color:#c8ff1a}
+.punk .calendar-actions .preview-access{border-radius:0;color:#f1ece0;border:1px solid #c8ff1a;background:#101010;box-shadow:3px 3px 0 #ff2e93}
+.punk .calendar-actions .preview-access span{color:#c8ff1a}
 @media(max-width:560px){#entry{padding-bottom:76px}.preview-access{right:12px;bottom:12px}}
+
+/* A little invitation above the calendar artwork, in the chosen theme. */
+.calendar-actions{display:flex;justify-content:flex-end;max-width:560px;margin:0 auto 18px;padding:0 4px}
+.calendar-actions .preview-access{position:relative;inset:auto;z-index:1;font-size:13px;min-height:44px;opacity:.94;transition:transform .2s,background .2s}
+body:not(.punk) .calendar-actions .preview-access,#preview-toggle{font-style:italic}
+.calendar-actions .preview-access:hover{transform:rotate(-3deg)}
+.punk .calendar-actions .preview-access{font-weight:800;letter-spacing:.02em;transform:rotate(-2deg)}
+.punk .calendar-actions .preview-access:hover{transform:rotate(1deg)}
+@media(min-width:780px){#tree .calendar-actions{max-width:520px}}
+@media(prefers-reduced-motion:reduce){.calendar-actions .preview-access{transition:none;transform:none!important}}
