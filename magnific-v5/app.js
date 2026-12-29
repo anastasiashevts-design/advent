@@ -46,9 +46,10 @@ function save(i){
 }
 function art(el,d){
   el.style.backgroundImage='url('+d.image+')';
-  el.style.setProperty('--x',d.punkPosition[0]+'%');
-  el.style.setProperty('--y',d.punkPosition[1]+'%');
-  el.style.setProperty('--punk-sheet','url('+PUNK_SHEET+')');
+  el.style.setProperty('--x',d.punkImage?'50%':d.punkPosition[0]+'%');
+  el.style.setProperty('--y',d.punkImage?'50%':d.punkPosition[1]+'%');
+  el.style.setProperty('--punk-sheet','url('+(d.punkImage||PUNK_SHEET)+')');
+  el.style.setProperty('--punk-size',d.punkImage?'cover':'400% 300%');
 }
 function pick(i,el){
   refresh();
@@ -245,16 +246,18 @@ const entry=$('#entry');
 function setupThemes(){
   const buttons=[...document.querySelectorAll('#themes button')];
   const wanted=params.get('theme');
-  let selected=THEMES[0].id;
-  try{const stored=localStorage.getItem(key+'-theme');if(THEMES.some(t=>t.id===stored))selected=stored;}catch{}
-  if(THEMES.some(t=>t.id===wanted))selected=wanted;
+  const themeKey='advent-magnific-2026-v5-theme';
+  const isTheme=id=>THEMES.some(t=>t.id===id);
+  let stored=null;
+  if(!qa)try{for(const candidate of [themeKey,'advent-magnific-2026-v5-demo-theme']){const value=localStorage.getItem(candidate);if(isTheme(value)){stored=value;break;}}}catch{}
+  const selected=stored||(isTheme(wanted)?wanted:THEMES[0].id);
   function apply(id,persist){
     document.body.classList.toggle('punk',id==='punk');
     for(const [x,y,i] of (id==='punk'?PUNK_T:T)){toys[i].style.left=x/1400*100+'%';toys[i].style.top=y/2100*100+'%'}
     buttons.forEach(b=>{const on=b.dataset.theme===id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
     if(persist){
       window.adventTrack?.('theme_selected',{theme:id});
-      if(!qa)try{localStorage.setItem(key+'-theme',id);}catch{}
+      if(!qa)try{localStorage.setItem(themeKey,id);}catch{}
     }
   }
   function enter(id){
@@ -265,11 +268,11 @@ function setupThemes(){
   buttons.forEach(b=>b.onclick=()=>apply(b.dataset.theme,true));
   document.querySelectorAll('[data-entry-theme]').forEach(b=>b.onclick=()=>enter(b.dataset.entryTheme));
   apply(selected,false);
-  if(!qa&&!THEMES.some(t=>t.id===wanted)){
+  if(!qa&&!stored&&!isTheme(wanted)){
     entry.hidden=false;$('header').inert=true;$('main').inert=true;document.body.classList.add('choosing');
     entry.querySelector('[data-entry-theme="'+selected+'"]').focus({preventScroll:true});
   }else if(!qa){
-    window.adventTrack?.('theme_selected',{theme:selected});
+    window.adventTrack?.(stored?'theme_restored':'theme_selected',{theme:selected});
     if(today===1&&!introSeen())pick(1,$('#today'));
   }
 }

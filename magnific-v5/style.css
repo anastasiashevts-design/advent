@@ -60,7 +60,7 @@ h1 em{color:var(--coral)}
 .themes{display:inline-flex;margin-bottom:12px}
 .punk .art{background-image:none!important;container-type:size;overflow:hidden;isolation:isolate}
 .punk .inside .art{position:relative}
-.punk .art::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;translate:-50% -50%;scale:1.025;width:max(100cqw,75cqh);aspect-ratio:3/4;background:var(--punk-sheet) var(--x) var(--y)/400% 300%}
+.punk .art::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;translate:-50% -50%;scale:1.025;width:max(100cqw,75cqh);aspect-ratio:3/4;background:var(--punk-sheet) var(--x) var(--y)/var(--punk-size,400% 300%)}
 .door .behind span{width:100%;font:600 max(10px,2.6cqw)/1.2 Georgia,serif;color:var(--cream);background:#000a;padding:3px}
 #modal{position:fixed;inset:0;z-index:10;background:#070202e8;display:grid;place-items:center;padding:16px;overflow:auto}
 .win{position:relative;width:min(360px,100%);perspective:1400px;animation:rise .4s}

@@ -125,7 +125,8 @@ const DAYS = [
     "title": "Рождество",
     "wish": "Тепла вашему дому и тишины, в которой хорошо.",
     "idea": "Зажгите свечу и загадайте доброе для команды.",
-    "image": "assets/p07.jpg",
+    "image": "assets/christmas-pap.jpg",
+    "punkImage": "assets/christmas-punk.jpg",
     "punkPosition": [
       100,
       50
