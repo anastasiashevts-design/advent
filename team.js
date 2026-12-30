@@ -30,7 +30,7 @@ const team = {
   },
   pick08: {
     link: 'https://www.youtube.com/shorts/Hup3koajm_w', platform: 'YouTube Shorts', embed: 'https://www.youtube-nocookie.com/embed/Hup3koajm_w?playsinline=1&rel=0', embedKind: 'short',
-    recommendation: 'Я бы предложил оторваться от компьютера и сходить на улицу в снежную погоду, слепить очень крутого снеговичка и, конечно же, поделиться фотокарточкой с командой :D',
+    recommendation: 'Я бы предложил оторваться от компьютера и сходить на улицу в снежную погоду, слепить очень крутого снеговичка и, конечно же, оставить себе на память смешную фотокарточку :D',
   },
   pick09: {
     link: 'https://ru.pinterest.com/pin/634092822575108557/', platform: 'Pinterest', embed: 'https://assets.pinterest.com/ext/embed.html?id=634092822575108557', embedKind: 'pin',
